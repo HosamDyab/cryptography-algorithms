@@ -1,0 +1,156 @@
+python : test_encrypt_decrypt (test_stream.TestRC4St
+reamCipher.test_encrypt_decrypt) ... ok
+At line:1 char:1
++ python -m unittest discover tests/ -v 2>&1 | 
+Out-File -Encoding ascii ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_e 
+   ncrypt_de...decrypt) ... ok:String) [], RemoteE  
+  xception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_known_answer 
+(test_stream.TestRC4StreamCipher.test_known_answer) 
+... FAIL
+test_decrypt 
+(test_substitution.TestCaesarCipher.test_decrypt) 
+... ok
+test_encrypt 
+(test_substitution.TestCaesarCipher.test_encrypt) 
+... ok
+test_preserves_non_alpha (test_substitution.TestCaes
+arCipher.test_preserves_non_alpha) ... ok
+test_decrypt (test_substitution.TestMonoalphabeticCi
+pher.test_decrypt) ... ok
+test_encrypt (test_substitution.TestMonoalphabeticCi
+pher.test_encrypt) ... ok
+test_invalid_key_chars (test_substitution.TestMonoal
+phabeticCipher.test_invalid_key_chars) ... ok
+test_invalid_key_length (test_substitution.TestMonoa
+lphabeticCipher.test_invalid_key_length) ... ok
+test_decrypt 
+(test_substitution.TestPlayfairCipher.test_decrypt) 
+... ok
+test_encrypt 
+(test_substitution.TestPlayfairCipher.test_encrypt) 
+... ok
+test_matrix_construction (test_substitution.TestPlay
+fairCipher.test_matrix_construction) ... ok
+test_decrypt (test_substitution.TestPolyalphabeticCi
+pher.test_decrypt) ... ok
+test_encrypt (test_substitution.TestPolyalphabeticCi
+pher.test_encrypt) ... ok
+test_decrypt (test_transposition.TestRailFenceCipher
+.test_decrypt) ... FAIL
+test_encrypt (test_transposition.TestRailFenceCipher
+.test_encrypt) ... FAIL
+test_invalid_rails (test_transposition.TestRailFence
+Cipher.test_invalid_rails) ... ok
+test_column_order (test_transposition.TestRowTranspo
+sitionCipher.test_column_order) ... ok
+test_decrypt (test_transposition.TestRowTranspositio
+nCipher.test_decrypt) ... FAIL
+test_encrypt (test_transposition.TestRowTranspositio
+nCipher.test_encrypt) ... FAIL
+
+====================================================
+==================
+FAIL: test_known_answer 
+(test_stream.TestRC4StreamCipher.test_known_answer)
+----------------------------------------------------
+------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Computer 
+Security\tests\test_stream.py", line 26, in 
+test_known_answer
+    self.assertEqual(enc, expected_hex)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'BBF316E8D940AF0AD3' != 
+'EB9F7781B73CE3E543'
+- BBF316E8D940AF0AD3
++ EB9F7781B73CE3E543
+
+
+====================================================
+==================
+FAIL: test_decrypt (test_transposition.TestRailFence
+Cipher.test_decrypt)
+----------------------------------------------------
+------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Computer 
+Security\tests\test_transposition.py", line 28, in 
+test_decrypt
+    self.assertEqual(rail_fence.decrypt("HOL EL 
+ODLW", 3), "HELLO WORLD")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'H DEOLL LOW' != 'HELLO WORLD'
+- H DEOLL LOW
++ HELLO WORLD
+
+
+====================================================
+==================
+FAIL: test_encrypt (test_transposition.TestRailFence
+Cipher.test_encrypt)
+----------------------------------------------------
+------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Computer 
+Security\tests\test_transposition.py", line 25, in 
+test_encrypt
+    self.assertEqual(rail_fence.encrypt("HELLO 
+WORLD", 3), "HOL EL ODLW")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'HOREL OLLWD' != 'HOL EL ODLW'
+- HOREL OLLWD
+?   ^    ^  -
++ HOL EL ODLW
+?   ^^    ^
+
+
+====================================================
+==================
+FAIL: test_decrypt (test_transposition.TestRowTransp
+ositionCipher.test_decrypt)
+----------------------------------------------------
+------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Computer 
+Security\tests\test_transposition.py", line 16, in 
+test_decrypt
+    
+self.assertTrue(decrypted.startswith("HELLOWORLD")) 
+# Trailing X's
+    
+~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+====================================================
+==================
+FAIL: test_encrypt (test_transposition.TestRowTransp
+ositionCipher.test_encrypt)
+----------------------------------------------------
+------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Computer 
+Security\tests\test_transposition.py", line 12, in 
+test_encrypt
+    
+self.assertEqual(row_transposition.encrypt("HELLO 
+WORLD", "HACK"), "EWDLOXHOLRX")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'EWDLOXHOLLRX' != 'EWDLOXHOLRX'
+- EWDLOXHOLLRX
+?          -
++ EWDLOXHOLRX
+
+
+----------------------------------------------------
+------------------
+Ran 20 tests in 0.009s
+
+FAILED (failures=5)
